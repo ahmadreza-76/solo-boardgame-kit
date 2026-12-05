@@ -1,5 +1,9 @@
 # UI/UX layout notes (from the Imperium solo app)
 
+Imperium is card-driven: hand, market and card piles below are card-specific. The
+breakpoints, side column, phone tabs, prompts, previews and long-press fixes apply to
+every game; for board/map games see SKILL.md Phase 5 "Board and map games".
+
 Screenshots of every approved design are in the Imperium project's files under designs/:
 - game-style/: the three theme mockups (A tabletop, B rulebook stone, C campaign night) and screens per device
 - new-look/: the built redesign on laptop and phone
