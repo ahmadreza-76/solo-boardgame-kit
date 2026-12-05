@@ -1,0 +1,37 @@
+# Builds the app and publishes it to Firebase Hosting on every push to main.
+# Needs the repo secret FIREBASE_SERVICE_ACCOUNT (the Firebase service-account key JSON).
+name: Deploy to Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --omit=dev
+      - run: node build.mjs
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: <firebase-project-id>
+          channelId: live
+      # Keep only the last 5 released versions in Hosting storage (older ones are deleted by Firebase).
+      - name: Limit stored Hosting versions
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          gcloud auth activate-service-account --key-file="$RUNNER_TEMP/sa.json" --quiet
+          TOKEN=$(gcloud auth print-access-token)
+          curl -sS -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            "https://firebasehosting.googleapis.com/v1beta1/sites/<firebase-project-id>/config?updateMask=maxVersions" \
+            -d '{"maxVersions": 5}'
+          rm -f "$RUNNER_TEMP/sa.json"
