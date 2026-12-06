@@ -31,10 +31,15 @@ reachable, it is the source of truth where the copies differ.
 
 ## Ground rules (learned the hard way)
 
-1. **Everything automated, manual tools as a safety net.** The app runs every rule,
-   component effect and opponent step. Anything the engine can't do yet must still be
-   playable through "Manual adjustments" (move a piece or card, add/remove a resource,
-   change a track, draw, reroll...) with a confirmation, never a dead end.
+1. **Fully automated: the engine does everything, the player only decides.** Every rule,
+   card/component effect, reaction, passive, cost, goal check, end-of-game score and
+   opponent step runs in the engine. The player is prompted ONLY for a real decision
+   (which card, which option, "you may"). Never ship a "do this by hand" step or an "is
+   this condition true?" question as a design choice; the target is **zero manual
+   steps**, enforced by tests (see Phase 3 "Automating every effect" and Phase 4).
+   "Manual adjustments" (move a piece or card, add/remove a resource, change a track,
+   draw, reroll...) stay only as a safety net for bugs, never a dead end, and they must
+   not fire card reactions.
 2. **Rule precedence is the person's choice; ask it once and write it down.** Usual order:
    official errata/FAQ > newest expansion rulebook > base rulebook / solo rules >
    trusted community guides (often only for setup). Record it in project memory and in a
@@ -217,6 +222,41 @@ Architecture that worked (pure JS, no UI imports, runs in Node for tests):
 - **Named hooks** (`cardHooks.js`): one hook per moment ("on attack", "on acquire", "on
   move into space", "on reshuffle", "end of round"); each component registers what it
   does there. Keeps special cases out of the core.
+- **Automating every effect: the layers.** One grammar never covers a whole card pool.
+  Stack these layers so every line of rule text ends up automatic (details and a
+  checklist in `reference/automation-layers.md`):
+  1. **Grammar** (`fxparse.js`): the common phrasings -> ops. Cache by text.
+  2. **Sentence overrides** (`fxCards.js`): a map from an exact sentence/clause (as
+     printed, final period stripped) to a hand-written generator `(G, ctx, H)` or
+     `{can, run}` when it is a cost that may be unpayable. Same for conditions
+     ("If <cond>") and triggers ("After <trigger>"). The parser checks these maps first.
+     A helper object `H` exposes the interpreter's primitives (pick, choose, run a
+     sub-sentence, gain, move...) so overrides reuse the real rules.
+  3. **Whole-text rewrites** for text the sentence splitter can't take apart (no comma
+     after a trigger, several triggers in one text, names containing commas).
+  4. **Typed data for static abilities**: passives/specials become data the engine reads
+     where it applies (flags, extra slots by trait, hand-size functions, extra icons,
+     cost substitutions, "considered a X"), not code that runs once.
+  5. **A game-event bus**: low-level state changes (draw, discard, log, deploy, warp,
+     dismiss, gain, spend, take/return, exhaust, control, shuffle/cycle, attacked) push
+     events; a `flush()` after every op, play, opponent card and phase step fires
+     reactions (with their once-per-refresh cost), triggered passives (no cost) and
+     abilities usable from hand. Without this, "After X, ..." cards silently never fire.
+     Self-triggers ("when this card is logged/dismissed") must look at the card where it
+     went, with a snapshot of the tokens it had.
+  6. **Replacement hooks** for "When ... would ..., instead" effects: called inside the
+     action they replace (attack cancels, gain-instead, return-instead).
+  7. **Opponent-forced effects** (`FORCE`): one function for "force your opponent to X"
+     that applies the solo rules for the bot (hand effects do nothing, bot choices take
+     the first legal option, "draw" = its rule, player chooses outcomes the bot can't make).
+  8. **Hand-written checks** where the text is a goal or a cost with conditions: mission
+     /objective goals (with the game's "same ship/location", wildcard and contributing-
+     piece rules), development/enlist costs, end-game scoring.
+  9. **Opponent grammar**: bot rows get the same treatment (atoms + hand-written prims);
+     list leftovers with a test flag and add atoms until none remain.
+  Track progress with a static tool that lists every op with a manual part, grouped by
+  type, and work through the groups (play -> activations/attacks -> reactions ->
+  passives -> specials -> costs -> opponent -> goals).
 - **Scoring** (`score.js`) returns per-item lines (what, where, points, why) so a finished
   game can be checked by hand; keep those lines in the saved record.
 - Log every step in plain language; names in the log open that component.
@@ -258,7 +298,10 @@ Rules that apply to all of them:
   (every component is in exactly one place, limits never exceeded), the game ends, the
   score computes. Thousands of seeds.
 - `fx.mjs`: fuzz every effect from many random states; no crash, no `undefined`, no
-  duplication; a per-component file holds expected outcomes for tricky ones.
+  duplication; a per-component file holds expected outcomes for tricky ones. It counts
+  manual prompts (and "is this true?" questions) and **fails if any appear**; the
+  opponent test does the same for bot rows. Add a test that every end-game scoring line
+  and every mission goal is computed, not left "check by hand".
 - `setup.mjs`: setup matches the books per variant/scenario.
 - Board/tile games: tests for adjacency, movement, placement legality and every
   opponent tie-break, built from the rulebook's examples.
