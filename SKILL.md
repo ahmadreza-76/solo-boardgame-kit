@@ -479,3 +479,11 @@ each item "if applicable":
   same turn.
 - Before saying a rule is implemented, cite the rulebook page and show the test.
 - When something new applies to every game, propose updating this kit repo.
+
+## Updating this kit (read before changing the skill)
+The skill saved in the owner's Claude account is only a loader: it fetches this file from
+`main` every time it runs. So every improvement goes into THIS repo (`SKILL.md`,
+`NEXT-GAME-GUIDE.md`, `reference/*`) as a commit to `main`, with the person's OK. Never
+propose an edit to the saved skill to add guidance; the loader doesn't need to change.
+Keep the repo public-safe: no component images, card/rulebook/bot text, keys, emails,
+personal names or private repo names.
