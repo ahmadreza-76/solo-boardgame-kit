@@ -1,84 +1,66 @@
-# Building your next solo game app: step by step
+# Building your next solo game app: what to expect
 
-This is the path we took for Imperium, made general so it works for any solo board game:
-card games, map and board games, tile games, dice and roll-and-write games, scenario and
-campaign games. Each step says what you do and what Claude does.
+This is the owner's side of the `solo-boardgame-app` skill. It works for any solo board
+game: card games, map and board games, tile games, dice and roll-and-write games,
+scenario and campaign games.
 
-## Step 1. Gather the materials (you)
-Put everything in a new folder in the project files, for example `<game name>/sources/`.
+## Start
+1. Make a new Claude project for the game (one game per project keeps notes tidy).
+   Optionally add the private repos of your earlier game apps so Claude can compare.
+2. Say "use the solo-boardgame-app skill to build <game>". Claude starts the interview.
 
-Must have:
-- **Rulebook(s)** for the base game and every expansion you own, as PDFs.
-- **Solo rules**: the automa/bot book, bot cards or decision charts, or the solo scenario
-  book, whatever the game uses.
-- **Errata**: the official rules errata/FAQ and any corrected component images
-  (publisher site, BGG files).
-- **Every component at the best quality you can get.** Best is a Tabletop Simulator mod:
-  subscribe to it on Steam Workshop, then find its JSON in
-  `Documents/My Games/Tabletop Simulator/Mods/Workshop/<number>.json` (Windows/Mac) and
-  upload that file. Otherwise the publisher's print-and-play files, or scans/good photos
-  of every card, board, map, tile, player mat, die face and bot card.
+## The interview (a few short rounds)
+**Round 1: the game and the materials.** Claude asks for:
+- the game's name, edition and every box you own, and which go in the app;
+- the **Tabletop Simulator file**: subscribe to the mod on Steam Workshop, open it once
+  in TTS, then upload `Documents/My Games/Tabletop Simulator/Mods/Workshop/<number>.json`
+  (pick the mod with the most expansions and the solo/bot components). No mod: the
+  publisher's print-and-play files, or good scans/photos of every component;
+- **rulebooks and other resources**: base and expansion rulebooks, solo/automa rules,
+  campaign or scenario books, errata and FAQ (rules and corrected card images),
+  reference sheets, keyword/trait encyclopedias, BGG guides you trust, box art;
+- house rules you play with.
 
-Nice to have:
-- A setup guide or FAQ from BoardGameGeek that you trust.
-- Box art, rulebook pages with art, faction or character artwork (for the themes).
-- Any house rules you play with.
+**Round 2: how you want to play.** Rule order when sources disagree, which modes to
+include (Claude lists every mode it found in the books), devices, accounts and sync, bug
+reports from inside the app (whose reports to act on right away), the deploy habit, the
+look, the logo, sound and animation. Every question has a default; "you decide" is fine.
+It ends by asking if there's anything else it should know before it studies the
+materials. It only asks about things your game actually has (no campaign questions for a
+game without a campaign, no bot questions for a game without a bot).
 
-## Step 2. Tell Claude the basics (you, one message)
-- Which game, which boxes/expansions are in scope.
-- Rule order when sources disagree (usually: errata > newest expansion rulebook > base rules).
-- Devices you'll play on (laptop, iPad upright/sideways, phone).
-- Variants you want (difficulty levels, scenarios, short game, campaign...). "Later" is fine.
+**Round 3: game profile and questions.** After studying everything, Claude sends a
+one-page profile of the game to correct and the real ambiguities it found (two sources
+disagree, an effect that can be read two ways), each with pictures and a recommendation.
 
-## Step 3. Game profile (Claude, you confirm)
-Claude writes a one-page profile of the game: its components, how the solo opponent works
-(bot deck, flowchart, dice table, scenario events, or no opponent), whether there's a map
-or grid, what's random or hidden, the turn structure and scoring. This decides which parts
-of the method apply. **Your part:** correct anything that's off.
+**Round 4: anything else?** Claude summarises the plan and asks once more if there is
+anything else to know. Then it builds.
 
-## Step 4. Component data (Claude, you spot-check)
-Claude extracts every component from the TTS file at full quality (never shrunk for
-phones), turns cards, boards, tiles, tracks and dice into data, and checks every field
-against the images. You get overview sheets: all cards with what the app thinks each one
-is, the board drawn with its spaces and connections, tiles at every rotation.
-**Your part:** skim them and flag anything that looks wrong.
+## The build (Claude works on its own and checks in at milestones)
+- **Components**: every card, board, tile, die and token extracted at full quality
+  (never shrunk for phones) and checked against the images. You get overview sheets to
+  skim.
+- **Rules and engine**: every rule, effect, reaction and the solo opponent automated; you
+  only make real decisions in the game. Thousands of simulated games and effect tests.
+- **First playable version as a Claude artifact** (a draft: no login, sync or bug reports
+  yet; games save on the device), on laptop and phone (each with its own layout), with card
+  or component preview and drag-and-drop working with a mouse and with touch: title screen, New game, the game, Load, History, Settings,
+  undo, every move saved. You play and send anything that feels wrong.
+- **Look**: theme mockups from the game's own art, logo and app icon options. You pick.
+- **Move to the server when you say so**: Claude adds login, sync between devices, bug
+  reports and offline install, sets up a private repo, and walks you through your
+  one-time Firebase steps one at a time (create the project, turn on sign-in and the
+  database, add the deploy key to GitHub). Your draft games move over with save codes.
+- **Audits** in batches (your components, the opponent, scoring and rules, modes and
+  campaign): each batch ends with a table of what matched and what was fixed, plus any
+  rulings Claude needs from you.
+- Nothing goes live without your **Deploy / Not yet**.
 
-## Step 5. Rules summary (Claude, you confirm)
-Claude reads every rulebook, solo section, scenario and errata and writes a short rules
-summary with page numbers, including each place the sources disagree and which one wins.
-**Your part:** confirm the disagreements are settled the way you play.
-
-## Step 6. Engine and opponent (Claude)
-Claude builds the rules engine, every component effect and the solo opponent, then runs
-thousands of simulated games plus effect-by-effect tests. Nothing for you to do until
-there's a first playable version.
-
-## Step 7. Pick the look (you choose)
-Claude makes theme mockups from the game's own art (colours, textures, fonts from the box,
-board and rulebook): Simple, Tabletop, Rulebook stone and Campaign night versions,
-screenshotted on laptop and phone. The layout starts from the Imperium one you liked
-(phone tabs, laptop side column), adapted to this game: a full-card hand for card games, a
-zoomable board for map games. **Your part:** pick.
-
-## Step 8. First playable version (you play)
-A private test version to play a full game. **Your part:** play, and send anything that
-feels wrong: a rule, a component, the opponent, or the layout. Screenshots help.
-
-## Step 9. Go live (you approve)
-Claude sets up a new private GitHub repo and Firebase project (same free setup as Imperium:
-sign in once, every move saved, synced between devices, works offline, installable on your
-phone and iPad). Every change after that comes with screenshots and a **Deploy / Not yet**
-card, so nothing goes live without your OK.
-**Your part:** a couple of one-time clicks (create the Firebase project, add the deploy key
-to the repo); Claude walks you through them.
-
-## Step 10. Polish and extras
-Campaign mode, a faction/character/scenario gallery, more variants, layout tweaks,
-whatever the game has.
+## After launch
+Use Report a bug in the game menu; reports from your account are investigated right
+away. Ask for extras any time: campaign mode, galleries, variants, layout tweaks.
 
 ## Tips
-- One game per project keeps notes and threads tidy. Start a new project for the next game
-  and say "use the solo-boardgame-app skill". Add your private Imperium repo too if you
-  want Claude to compare against the full Imperium code.
-- The more complete the TTS mod (all expansions, bot components, boards), the less hand work.
-- Tell Claude early if your copy has promos or a specific printing; component text can differ.
+- The more complete the TTS mod (all expansions, bot components, boards), the less hand
+  work.
+- Tell Claude early about promos or a specific printing; component text can differ.

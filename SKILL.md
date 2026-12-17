@@ -1,80 +1,149 @@
 ---
 name: solo-boardgame-app
-description: Build a personal solo web app for any physical board game (component extraction, rules engine, automated opponent, themes, sync, undo, deploy), using the lessons from an Imperium solo app.
+description: Guided builder for a personal, fully automated solo web app of any physical board game. Interviews the owner (game, TTS file, rulebooks, modes), then designs, builds, audits and deploys it, asking only real decisions.
 ---
 
-# Solo board game app
+# Solo board game app: guided builder
 
 Use this when someone wants a playable, fully automated solo version of a board game they
 own: they play their side on screen, the game's solo opponent (bot, automa, AI deck,
 flowchart, dice table, scenario script) plays itself, or there is no opponent and they
-chase a score or a scenario goal. The app enforces the rules, scores, saves every move and
-syncs between laptop, iPad and phone.
+chase a score or a scenario goal. The app enforces every rule, resolves every component
+effect and reaction, scores, saves every move, has undo, accounts and sync between
+laptop, iPad and phone, works offline, and has a title screen, the game's modes (and campaign, if it has one),
+themes made from the game's art, and in-app bug reports. It is playable on laptop and
+phone, each with its own layout.
 
-This works for any kind of game: card-driven (deck-builders, tableau, engine builders),
-board/map games (area control, hex maps, routes, dungeon crawls), tile laying, worker
-placement, dice games, roll-and-write, scenario and campaign/legacy games.
+It works for any kind of game: card-driven (deck-builders, tableau, engine builders),
+board/map games, tile laying, worker placement, dice games, roll-and-write, scenario and
+campaign/legacy games.
 
-**How to read this file.** Sections without a tag apply to every game. Sections tagged
-**[Card-heavy]** come from Imperium, a card-driven deck-builder; use them when the game has
-lots of cards with text, and skip or adapt them otherwise. **[Imperium example]** marks
-concrete values from that build: treat them as a worked example, not as rules for the new
-game. When something here doesn't fit the game, say so and design what the game needs.
+Everything here was learned building two complete solo apps: **Imperium** (a card-driven
+deck-builder against a bot deck with state cards) and **Captain's Chair** (cards +
+locations against a bot deck resolved through command cards). Sections without a tag
+apply to every game. **[Card-heavy]** parts apply when the game has many cards with
+text. **[Imperium example]** / **[Captain's Chair example]** mark concrete values from
+those builds: worked examples, not rules for the new game. When something doesn't fit
+the game, say so and design what the game needs.
 
-The reference build is the owner's Imperium solo app (its full source is in their private
-Imperium repo; the private copy of this skill names it). This public repo is the kit:
-this file, `NEXT-GAME-GUIDE.md`, `reference/ux-layout.md`, copies of the reusable Imperium
-files in `reference/imperium-code/` and the Tabletop Simulator (TTS) extraction scripts in
-`reference/imperium-pipeline/`. Read the matching reference file before writing the same
-piece for a new game; adapt it, don't start blank. When the private Imperium repo is
-reachable, it is the source of truth where the copies differ.
+## Nothing here is assumed: the new game decides
+Everything in this kit was learned from two games that both had cards, a bot opponent and
+a campaign. **The new game may have none of these.** Its solo mode may have no bot at
+all (beat your own score, beat the game, a scenario timer, a "ghost" player), it may
+have no campaign, or be campaign-only, it may have no cards at all (a map, tiles, dice,
+a roll-and-write sheet, worker placement), it may be cooperative-played-solo with
+several hands, or have something neither reference game had. So:
+- Treat every section, pattern, screen and checklist item here as **a candidate, not a
+  requirement**. Use it only when the game profile (Phase 0) shows the game has that
+  thing.
+- Before each milestone, decide per item: **applies / adapt / doesn't apply**, and say
+  why in the build status (e.g. "no opponent: no opponent turn, undo rule, summary or
+  bot panel; show progress toward the score goal instead").
+- Rename everything in the game's own words (the opponent, the campaign, the market,
+  the resources).
+- Design what the game needs even when the kit says nothing about it (a hex map, a
+  timeline, simultaneous action selection, a dice pool...), using the same principles:
+  fully automated, only real decisions, sharp images, laptop and phone layouts, undo,
+  saves, sync, tests against the rulebook.
+- Never ask the person about a feature the game doesn't have (no "include the campaign?"
+  for a game without one), and never bend the game to fit this kit.
+
+## The kit files (read them when you reach that part)
+This file is the entry point. The rest of the kit is in the public repo
+`ahmadreza-76/solo-boardgame-kit` (branch `main`); fetch a file with
+`https://raw.githubusercontent.com/ahmadreza-76/solo-boardgame-kit/main/<path>` or clone the repo.
+
+| When | Read |
+|---|---|
+| Starting a new game | `reference/intake.md` (the interview), `reference/build-checklist.md` (the plan) |
+| Engine and effects | `reference/engine-patterns.md`, `reference/automation-layers.md` |
+| Testing against component text and rulebooks | `reference/audits.md` |
+| Title, menus, Load, History, game menu, manual adjustments | `reference/app-shell.md` |
+| Draft artifact first, then moving to Firebase and guiding the person's setup | `reference/hosting-and-launch.md` |
+| Saves, undo, accounts, sync, offline, hosting | `reference/saves-undo-sync.md` |
+| In-app bug reports and the daily check | `reference/bug-reports.md` |
+| Themes, logo/icon, layout, motion, sound | `reference/look-and-feel.md`, `reference/ux-layout.md` |
+| Modes, difficulties, campaigns | `reference/modes-campaigns.md` |
+| Code to adapt | `reference/shared-code/` (newest), `reference/imperium-code/`, `reference/imperium-pipeline/` (TTS extraction) |
+
+Read the matching file before writing that piece; adapt the reference code, don't start
+blank.
+
+## How this skill runs
+1. **Intake interview** (`reference/intake.md`): ask, in a few rounds, for the game's
+   name and boxes, the TTS file, the rulebooks and every other resource, then how they
+   want to play (rule order, modes, devices, sync, bug reports, look, logo), then
+   **"anything else I should know?"** before you start studying. Save every answer to
+   project memory.
+2. **Study everything** on your own: extract every component (Phase 1), read every
+   rulebook page (Phase 2), write the game profile and the rules notes.
+3. **One round of questions**: the game profile to confirm, the modes found, and every
+   real ambiguity as a decision card with your recommendation. End it by asking
+   **"anything else I should know?"** once more, then start building.
+4. **Build without stopping**, milestone by milestone (`reference/build-checklist.md`),
+   keeping a visible progress checklist. Each milestone ends with a short result and,
+   where the checklist says Ask, a decision (play the first version, pick a look,
+   rulings from an audit batch, Deploy).
+   The build is published as a **draft Claude artifact** first: the whole game, but no
+   login, sync, bug reports or anything else that needs a database
+   (`reference/hosting-and-launch.md`).
+5. **Audit** against the component text and the rulebooks in batches
+   (`reference/audits.md`) and report each batch.
+6. **Move to the server only when the person asks**: add accounts, sync, bug reports
+   and offline install, set up the private repo and Firebase, and guide the person
+   through their one-time steps one at a time. Then keep improving from their feedback
+   and the in-app bug reports, with a Deploy question before each release.
+
+### Decide or ask?
+Decide yourself (and say what you chose) when the rulebook, errata, FAQ or an earlier
+ruling answers it, or when it is a technical choice. Ask (decision card with a
+recommended option) when:
+- two sources disagree and the precedence order doesn't settle it, or the books don't
+  cover a case;
+- a component effect can honestly be read two ways (show the component picture);
+- whether to include a mode, module, variant, challenge or expansion;
+- a visible design direction (mockups), anything touching a layout they already approved;
+- a step that can't be undone: deploying, deleting saved data, account or billing steps.
+While waiting, keep building on the recommended option and log the question in the app
+repo's `docs/open-questions.md`. Batch small questions onto one page instead of many
+interruptions. Never ask what memory, the files or an earlier answer already settle.
 
 ## Ground rules (learned the hard way)
-
 1. **Fully automated: the engine does everything, the player only decides.** Every rule,
-   card/component effect, reaction, passive, cost, goal check, end-of-game score and
+   component effect, reaction, passive, cost, goal check, end-of-game score and
    opponent step runs in the engine. The player is prompted ONLY for a real decision
-   (which card, which option, "you may"). Never ship a "do this by hand" step or an "is
-   this condition true?" question as a design choice; the target is **zero manual
-   steps**, enforced by tests (see Phase 3 "Automating every effect" and Phase 4).
-   "Manual adjustments" (move a piece or card, add/remove a resource, change a track,
-   draw, reroll...) stay only as a safety net for bugs, never a dead end, and they must
-   not fire card reactions.
-2. **Rule precedence is the person's choice; ask it once and write it down.** Usual order:
-   official errata/FAQ > newest expansion rulebook > base rulebook / solo rules >
-   trusted community guides (often only for setup). Record it in project memory and in a
-   comment at the top of the setup/engine code.
-3. **Never downscale component images**, not even for phones: cards, boards, tiles, maps,
-   player mats. Speed comes from caching, preloading and load order, never from lower
-   resolution or heavier compression.
-4. **Ask before deploying.** Build, test, screenshot, then post a decision card
-   "Deploy X to the live app?" (Deploy it / Not yet). Push to `main` only after "Deploy".
-   After the deploy run finishes, say it is live and to refresh once.
-5. **Design choices go through mockups.** For any visible change, show 2-3 options as
-   real screenshots on laptop AND phone (and iPad when layout differs), and let the
-   person pick with a decision card. Say plainly if a change touches the phone layout.
-6. **Component data is guilty until verified against the images.** Every field that came
-   from a scrape, tag list, OCR or your own reading gets checked against the printed
-   component (card, tile, board space, track, die face).
-7. **One person, private everything.** Private app repo, Firestore rules owner-only,
-   no personal data in URLs or requests to outside services.
+   (which card, which option, "you may", in which order). Never ship a "do this by hand"
+   step or an "is this condition true?" question; the target is **zero manual steps**,
+   enforced by tests. "Manual adjustments" exist only as a safety net in the game menu,
+   never as a dead end, and they don't fire reactions.
+2. **Rule precedence is the person's choice; ask it once and write it down** (project
+   memory + top of `docs/rules-notes.md`). Usual order: errata/FAQ > newest expansion
+   rulebook > base rulebook / solo rules > trusted community guides.
+3. **Never downscale component images**, not even for phones. Speed comes from caching,
+   preloading and load order, never from lower resolution or heavier compression.
+4. **Ask before deploying.** Build, test, look at screenshots, then ask "Deploy it / Not
+   yet". Push to the live branch only after "Deploy". Say when it is live.
+5. **Design choices go through mockups** (laptop AND phone, iPad when it differs). Say
+   plainly when a change touches the phone layout.
+6. **Component data is guilty until verified against the images.**
+7. **Every ruling becomes a test** and a line in `docs/rules-notes.md` with its source.
+8. **Laptop and phone are both first-class.** The game must be fully playable on a
+   laptop and on a phone (upright and sideways), and on an iPad. They need different
+   layouts (phone: tabs and a dock; laptop: side column and a full hand or board); design
+   and test both for every screen, never shrink the laptop layout onto a phone.
+9. **Preview and drag-and-drop must work with mouse AND touch.** Every component can be
+   previewed (hover with a mouse, long-press on touch) and every component the player
+   moves (cards to play, pieces, tiles, workers, dice) can be dragged to a legal target
+   with a mouse or a finger, with tap/click as the alternative. Browser tests cover both
+   on laptop, phone and sideways phone (see Phase 5).
+10. **One person, private everything.** Private app repo, owner-only Firestore rules, no
+   personal data in URLs or requests to outside services. This kit repo is public: no
+   component images, component/rulebook/bot text, keys, emails or personal names here.
 
-## Phase 0: Intake and game profile
-
-Ask for, or find in the project files:
-- Rulebooks for the base game + every expansion they own, the solo rules / automa book,
-  scenario or campaign books, errata (rules errata AND corrected component images), FAQ
-  or BGG clarifications they trust.
-- Component sources: a TTS mod JSON (best), the publisher's print-and-play files, or
-  scans/photos. Every component counts: cards, boards and maps, tiles, player mats,
-  tracks, dice, tokens, miniatures/standees, bot cards and decision charts, score pads,
-  box and rulebook art (for themes).
-- Scope: which boxes, factions/characters/scenarios, variants, difficulty levels,
-  campaign mode, and the rule precedence order.
-- Devices they play on (laptop sizes, iPad orientation, phone).
-
-Then write a **game profile** and save it to project memory. It decides which parts of
-this skill apply:
+## Phase 0: Game profile
+After the intake rounds and a first read of the materials, write a **game profile**, save
+it to project memory, and ask the person to correct it. It decides which parts of this
+skill apply:
 - **Components:** which of cards / board or map / tiles / dice / tokens / player sheets /
   tracks / scenario book exist, and how many of each.
 - **Opponent:** automa deck or bot cards, flowchart, priority list, dice-driven table,
@@ -85,9 +154,12 @@ this skill apply:
   player may not see (deck order, face-down tiles, the bot's hand).
 - **Turn structure:** rounds and phases, action points, simultaneous phases, interrupts
   and reactions, end-of-round upkeep.
-- **End and scoring:** end triggers, final round rules, tie-breakers, how the bot scores.
+- **End and scoring:** end triggers (including sudden losses), final round rules,
+  tie-breakers (in solo a tie is often a loss), how the opponent scores.
 - **Text-bearing components:** where rule text lives (cards, tiles, spaces, events,
   scenario pages). The more text, the more the effect DSL (Phase 3) pays off.
+- **Modes:** every mode, difficulty, variant, challenge and campaign in the books.
+- **Keywords/glossary:** where the books define keywords and traits (for tappable links).
 
 ## Phase 1: Components and data
 
@@ -180,8 +252,9 @@ machine; adjust them).
 - For dice, list faces per die next to the face images.
 
 ## Phase 2: Rules model
-1. Read every rulebook page, solo section, scenario page, errata and FAQ. Write a short
-   structured rules summary (setup, round/phase structure, turn options, interrupts, end
+1. Read every rulebook page, solo section, scenario page, errata and FAQ (`pdftotext`
+   works; look at pages with diagrams and icons as images). Write `docs/rules-notes.md`
+   in the app repo: a short structured rules summary (setup, round/phase structure, turn options, interrupts, end
    triggers, scoring, solo/opponent rules, variants) with page references. Where sources
    disagree, apply the precedence order and note the decision with both page refs.
 2. Turn setup into data + code (`setup.js`) and write `test/setup.mjs` that checks it
@@ -189,8 +262,15 @@ machine; adjust them).
    markets, piles).
 3. List every edge case as a test idea: component limits, empty decks/bags, ties,
    simultaneous triggers and their order, "if you can't" clauses.
+4. Transcribe the keyword/glossary sections (and trait/tag lists) into data, with page
+   refs, for tappable links everywhere (`reference/app-shell.md`).
+5. List every mode, difficulty, variant, challenge and campaign rule
+   (`reference/modes-campaigns.md`) and send the open questions (intake Round 3).
 
 ## Phase 3: Engine
+Read `reference/engine-patterns.md` first: the generator effect runner with replay (undo,
+reload, step back), event helpers + trigger checker, referents, player-chosen order,
+"only ask real decisions", deck-cycling helpers, opponent display rules, parser traps.
 Architecture that worked (pure JS, no UI imports, runs in Node for tests):
 - **State `G`** is one plain JSON object: zones/locations as arrays of instance ids,
   `inst[uid]` for per-piece data (tokens on it, rotation, flipped, damage), board
@@ -293,6 +373,9 @@ Rules that apply to all of them:
   score table; show progress toward the goal instead of a bot panel.
 
 ## Phase 4: Tests (keep them all, run the relevant ones before every deploy)
+The audits against the component text and the rulebooks, and the batch-by-batch
+verification flow with per-component match tables, are in `reference/audits.md`.
+Below is the baseline test set.
 - `sim.mjs`: plays full games automatically for every faction/character x opponent x
   variant/scenario, picking random legal actions; asserts no exceptions, conservation
   (every component is in exactly one place, limits never exceeded), the game ends, the
@@ -314,14 +397,18 @@ Rules that apply to all of them:
   (in Imperium this found several bot bugs after everything "passed").
 
 ## Phase 5: UI/UX
-Stack: Preact + esbuild, one `style.css`, no framework server. Screens: Home (continue
-game, new game), New game (faction/character/scenario picker), Game, Games (ongoing /
-finished / campaigns), a gallery of factions/characters/scenarios, Settings.
+Stack: Preact + esbuild, one `style.css`, no framework server. Screens and menus (title,
+New game "Briefing" page, Load sheet, History, gallery, Rules, Settings, game menu with
+Manual adjustments and Report a bug, end-of-game window) are described in
+`reference/app-shell.md`; motion, sound and the sideways-phone layout in
+`reference/look-and-feel.md`.
 
 ### Layout for every game
-- Breakpoints: **phone** = `(max-width:760px), (max-width:1023px) and (orientation:portrait)`
-  (an upright iPad gets the phone layout with bigger components); **laptop/iPad
-  landscape** above that; side column (opponent + log) from ~1000px.
+- Breakpoints: **phone** = `(max-width:760px) and (min-height:521px), (max-width:1023px)
+  and (orientation:portrait), (max-width:560px)` (an upright iPad gets the phone layout
+  with bigger components); **phone held sideways** (landscape, height <= 520px) gets a
+  compact two-column layout; **laptop/iPad landscape** above that; side column
+  (opponent + log) from ~1000px. Use one shared query string in JS and CSS.
 - Laptop: the main play area in the middle, a side column for the opponent's state and
   the log running full height, the player's own area (resources, tracks, pieces, piles)
   near the bottom.
@@ -364,9 +451,29 @@ finished / campaigns), a gallery of factions/characters/scenarios, Settings.
   badge with −/+.
 - Optional fan tilt of hand cards as a Settings toggle (tilted cards look slightly soft).
 - Phone: hand in a dock; the market on the Bot tab too.
-- Drag a hand card onto the board to play it (pointer events with a small movement
-  threshold so a tap is still a tap).
+- Drag a hand card onto the board to play it (see "Drag and drop" below).
 - Player piles (deck, discard, history...) sit inside the player area.
+
+### Drag and drop with mouse and touch (every game)
+Whatever the player moves (a card to play, a piece to a space, a tile to a cell, a worker
+to an action space, a die to a slot) can be dragged with a mouse or a finger. What worked
+[Imperium example, `drag.cjs` test]:
+- Pointer events only (one code path for mouse, touch and pen). On pointerdown note the
+  start; the drag begins only after a move of ~10px, so a tap is still a tap (opens the
+  component window or selects it).
+- When the drag begins: close any preview, `setPointerCapture`, leave a faded
+  placeholder in place and move a **floating copy** (`position:fixed` on `body`) with the
+  finger, so no scrolling container clips it. Show a "Drop here to ..." hint and
+  highlight the legal targets (from `legalActions`); the target under the pointer glows.
+- `touch-action:none` on draggable items (and `preventDefault` on move once dragging) so
+  the page doesn't scroll while dragging; elsewhere scrolling stays normal.
+- Drop on a legal target = the same action as tapping it; anywhere else = nothing
+  happens and the copy flies back. Swallow the click the browser sends after a drag.
+- Long-press preview vs drag on touch: a finger that moves > 10px before 420 ms cancels
+  the preview and becomes a drag; a finger that stays still opens the preview.
+- Test it in Playwright with a mouse on a laptop viewport and with touch
+  (`hasTouch:true, isMobile:true`, dispatching pointer events) on a phone upright and
+  sideways: drag plays, tap opens, dropping outside does nothing, long-press previews.
 
 ### Component preview everywhere (cards, tiles, spaces, bot cards, galleries, log)
 One shared preview component (Imperium: `CardZoom` in `Card.jsx`), fed by handlers every
@@ -395,7 +502,9 @@ the app's preview. For every component image:
 - Test in a Playwright touch context (`hasTouch:true, isMobile:true`): long-press items in
   every area and assert the app's preview shows.
 
-## Phase 6: Themes from the components
+## Phase 6: Themes, logo and feel from the components
+Full guidance: `reference/look-and-feel.md` (themes on every screen, logo and app icon
+options from the box/cover art, motion, sound, turn banners, opponent summary).
 - Look like a game, not a website. Pull palette, textures and fonts from the box, board,
   cards and rulebook art: sample colours from the art, crop textures (wood, stone, cloth,
   parchment, the board's own terrain) from the components, pick display fonts that match
@@ -408,37 +517,25 @@ the app's preview. For every component image:
 - Use faction/character/box art for hero banners, medallions in the picker and the Versus
   banner.
 
-## Phase 7: Saves, undo, sync, offline, deploy (all games)
-(Reference files: `saves.js`, `store.js`, `firebase.js`, `sw.js`, `build.mjs`,
-`deploy.yml`, `firestore.rules`, `fbsync.cjs`.)
-- **Every move saved** locally first (localStorage: an index of game metas + one key per
-  game state). Games tab lists ongoing and finished games; several games/campaigns at
-  once.
-- **Undo**: every UI action goes through one `act(fn)` that pushes a JSON snapshot
-  before mutating (cap ~80). Steps inside a multi-step prompt don't add undo points;
-  ending a turn is a single undo point so Undo from the opponent's turn returns straight
-  to the end of the player's turn. Keep the last ~10 undo steps per game on the device
-  (not synced), keyed to a fingerprint of the state, so undo survives a reload.
-- **Sync**: Firebase Auth (email/password) + Firestore, docs under
-  `users/<uid>/games/m_<gid>` (meta) and `s_<gid>` (state as a JSON string). Local-first:
-  push debounced (~1.2 s) with retry; per game the newest `updatedAt` wins; different
-  games are always kept; deletes are tombstones. If the open game changes on another
-  device, load it and drop undo.
-- **Firestore gotchas**: no `undefined` values and no arrays inside arrays (clean with an
-  `fsSafe` pass, stringify inner arrays; grids and boards are often nested arrays!), keep
-  the state as one JSON string, 1 MB doc limit (keep state lean, trim the log). Breaking
-  these silently stops sync, so run the emulator test after any change to the save layer.
-- **Offline PWA**: manifest + service worker; cache every file by content hash, copy
-  unchanged files from the old cache so updates download only what changed; show download
-  progress; images at full quality.
-- **Hosting**: private GitHub repo; GitHub Actions builds on push to `main` and deploys to
-  Firebase Hosting (Spark/free plan) with a `FIREBASE_SERVICE_ACCOUNT` secret; keep only
-  the last 5 Hosting versions (`maxVersions`) because full-size images are big. Firestore
-  rules owner-only on `users/{uid}/**`. (GitHub Pages needs a public repo on the free
-  tier, so it was rejected.)
-- Save codes (export/import a game as text) as a fallback way to move games.
+## Phase 7: Saves, undo, accounts, sync, offline, bug reports, deploy (all games)
+Full guidance: `reference/hosting-and-launch.md` (draft artifact first; the server and
+the person's Firebase steps only when they ask), `reference/saves-undo-sync.md` and
+`reference/bug-reports.md`; code in `reference/shared-code/`. In short:
+- Every move saved locally first; several games and campaigns at once; save codes.
+- Undo through one `act(fn)`; Step back / Cancel inside prompts by replaying answers;
+  End turn is one undo point and undo at a new round never lands inside the opponent's
+  turn; undo survives a reload.
+- Email/password accounts (sign in, create account, "Log in to sync" on the title);
+  only the signed-in account's games stay on the device; sign-out uploads then wipes.
+- Local-first Firestore sync per game (newest wins, tombstones), `fsSafe` (no
+  `undefined`, no nested arrays), emulator test after any save-layer change.
+- Offline PWA caching by content hash; private repo + GitHub Actions deploy to Firebase
+  Hosting keeping 5 versions; Firestore rules deployed through the Rules REST API.
+- Report a bug from the game menu into a create-only Firestore collection; a read-only
+  check script and triage rules agreed at intake.
 
-## Phase 8: Extras worth offering (if the game has them)
+## Phase 8: Modes, campaigns and extras (if the game has them)
+Full guidance: `reference/modes-campaigns.md`.
 - Campaign mode: several campaigns and single games at once, synced; the person picks the
   starting difficulty and it steps up after each win (or follow the campaign book);
   rewards/persistent changes between games per the rulebook; abandoning a campaign ends
@@ -448,8 +545,8 @@ the app's preview. For every component image:
   with strategy notes and key components, a per-item score breakdown on finished games.
 
 ## Upgrading an existing game app to this standard
-When a game app already exists, compare it with the Imperium source (the private Imperium
-repo) and port every generic improvement the game can use. First list what applies and
+When a game app already exists, compare it with the reference apps (their private repos,
+named in the owner's private loader skill, when reachable; otherwise the kit) and port every generic improvement the game can use. First list what applies and
 what doesn't (and why), then build, test, show laptop + phone screenshots, then ask
 "Deploy it / Not yet". Fix bugs first (e.g. the native image long-press menu). Checklist,
 each item "if applicable":
@@ -472,6 +569,13 @@ each item "if applicable":
   mode if the rulebook has one.
 
 ## Working habits with the person
+- Keep a progress checklist from `reference/build-checklist.md` visible and current.
+- One game per project. Save each decision (rules, rulings, layout, deploy habits,
+  modes) to project memory the same turn, one document per subject.
+- When a mid-build question comes up, keep going on the best-supported reading and log
+  it; ask in a batch at the next checkpoint (see "Decide or ask?").
+- After a test run fails, re-run only what failed while fixing.
+- Long browser tests and long sims only when the change is big or the person asks.
 - Lead each reply with the result; attach screenshots (laptop + phone) for anything visual.
 - Offer A/B(/C) options as decision cards with a recommendation; build the chosen one.
 - Keep a rollback branch before big redesigns.
