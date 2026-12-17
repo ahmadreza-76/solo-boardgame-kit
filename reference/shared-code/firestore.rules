@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // saved games: a signed-in user reads and writes only their own data
+    match /users/{uid}/{rest=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // bug reports from the game menu: anyone can create one, nobody can read, change or delete one
+    // from the app (they are read by the project's daily check with a read-only service account).
+    match /bugReports/{id} {
+      allow create: if validReport(request.resource.data);
+    }
+    // one-minute cooldown per signed-in account: the app stamps this in the same batch as the report
+    match /reportLimits/{uid} {
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['last']) && request.resource.data.last == request.time;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['last']) && request.resource.data.last == request.time
+        && request.time > resource.data.last + duration.value(60, 's');
+    }
+
+    function optStr(d, k, n) {
+      return !(k in d) || (d[k] is string && d[k].size() <= n);
+    }
+    function validReport(d) {
+      return d.keys().hasOnly(['game', 'description', 'saveCode', 'note', 'version', 'log', 'agent', 'email', 'uid', 'createdAt'])
+        && d.game == 'imperium'
+        && d.description is string && d.description.size() > 0 && d.description.size() <= 4000
+        && optStr(d, 'saveCode', 700000) && optStr(d, 'note', 200)
+        && optStr(d, 'version', 60) && optStr(d, 'agent', 300)
+        && (!('log' in d) || (d.log is list && d.log.size() <= 25))
+        && d.createdAt == request.time
+        && (request.auth == null
+          ? !('uid' in d) && !('email' in d)
+          : d.uid == request.auth.uid
+            && (!('email' in d) || d.email == request.auth.token.email)
+            && getAfter(/databases/$(database)/documents/reportLimits/$(request.auth.uid)).data.last == request.time);
+    }
+  }
+}

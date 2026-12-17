@@ -1,0 +1,70 @@
+# Build checklist (the plan the skill follows and reports against)
+
+Copy this list into the app repo as `docs/build-status.md` at the start, tick items as
+they are done, and use it as the progress checklist shown to the person. Items that
+don't apply to the game are struck out with a reason. "Ask" marks where the person
+decides; everything else runs without stopping.
+
+## M0. Intake (reference/intake.md)
+- [ ] Round 1: game, boxes, TTS file, rulebooks and resources, house rules
+- [ ] Round 2: rule order, modes, devices, accounts/sync, bug reports, deploy habit,
+      look, logo, sound (Ask)
+- [ ] Project memory: game profile, rule order, modes, devices, design picks
+- [ ] Private app repo created; `docs/` with rules-notes, open-questions, build-status
+
+## M1. Components (SKILL.md Phase 1)
+- [ ] TTS inventory, every unique URL downloaded once, full-quality crops and WebP export
+- [ ] Errata images replace originals and are protected from reruns
+- [ ] Data files for every component type; counts match the rulebook's component list
+- [ ] Text transcribed with an icon vocabulary; fields audited against the images
+- [ ] Contact sheets / board overlay / tile rotations shown to the person (Ask: spot-check)
+
+## M2. Rules (SKILL.md Phase 2)
+- [ ] `docs/rules-notes.md` with page refs and the precedence order
+- [ ] Game profile + open questions sent (Ask: rulings, mode list)
+- [ ] Setup as data + code, `setup` test per mode/variant
+
+## M3. Engine (engine-patterns.md, automation-layers.md)
+- [ ] State as plain JSON, seeded RNG, flow module, legal actions
+- [ ] Generator effect runner with replay, cancel, step back
+- [ ] Event helpers + flush; trigger checker test
+- [ ] Effect grammar + overrides + typed passives + hooks; zero manual ops in fuzz
+- [ ] Opponent as data + evaluator, branch shown with reason; zero manual rows
+- [ ] Scoring with per-item lines
+- [ ] Sim over every faction x opponent x mode; conservation; play tests
+
+## M4. First playable (Ask: play it)
+- [ ] App shell (app-shell.md): title, New game, game screen, Load, History, Settings
+- [ ] Layout for laptop, iPad, phone upright and sideways (look-and-feel.md)
+- [ ] Undo, step back, every move saved, save codes (saves-undo-sync.md)
+- [ ] Component preview (hover / long-press), no native image menu on phones
+- [ ] Private preview build for the person to play
+
+## M5. Look (Ask: pick from mockups)
+- [ ] Theme mockups from the game art; chosen themes on every screen
+- [ ] Logo and app icon options; chosen set installed
+- [ ] Motion, sound, turn banners, opponent summary, score count-up
+
+## M6. Go live (Ask: one-time setup steps, then Deploy)
+- [ ] Firebase project, Hosting, Auth, Firestore rules, deploy secret (person's clicks)
+- [ ] Accounts: sign in / create account / sign out wipes device; sync emulator test
+- [ ] Offline PWA with update progress
+- [ ] Report a bug: sheet, create-only rules, check script, triage rules in memory
+- [ ] Deploy workflow keeping 5 versions
+
+## M7. Audits (audits.md), in batches, each with a report (Ask: rulings, Deploy)
+- [ ] Player components
+- [ ] Opponent
+- [ ] Scoring and core rules
+- [ ] Modes, variants, challenges, campaign
+- [ ] Page-by-page rules review
+
+## M8. Extras (modes-campaigns.md, app-shell.md)
+- [ ] Campaign mode, practice, difficulties table
+- [ ] Gallery pages, rules glossary links, traits
+- [ ] Manual adjustments in the game menu
+
+## Definition of done for any change
+Engine tests for the touched area pass (re-run only failing ones while fixing); a
+regression test for each bug; screenshots looked at for visible changes; build status
+updated; "Deploy it / Not yet" asked before pushing to the live branch.
