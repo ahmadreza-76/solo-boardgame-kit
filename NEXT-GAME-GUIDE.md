@@ -25,13 +25,16 @@ scenario and campaign games.
 include (Claude lists every mode it found in the books), devices, accounts and sync, bug
 reports from inside the app (whose reports to act on right away), the deploy habit, the
 look, the logo, sound and animation. Every question has a default; "you decide" is fine.
+It ends by asking if there's anything else it should know before it studies the
+materials. It only asks about things your game actually has (no campaign questions for a
+game without a campaign, no bot questions for a game without a bot).
 
 **Round 3: game profile and questions.** After studying everything, Claude sends a
 one-page profile of the game to correct and the real ambiguities it found (two sources
 disagree, an effect that can be read two ways), each with pictures and a recommendation.
 
-**Round 4: anything else?** Claude summarises the plan and asks if there is anything
-else to know. Then it builds.
+**Round 4: anything else?** Claude summarises the plan and asks once more if there is
+anything else to know. Then it builds.
 
 ## The build (Claude works on its own and checks in at milestones)
 - **Components**: every card, board, tile, die and token extracted at full quality
@@ -39,7 +42,8 @@ else to know. Then it builds.
   skim.
 - **Rules and engine**: every rule, effect, reaction and the solo opponent automated; you
   only make real decisions in the game. Thousands of simulated games and effect tests.
-- **First playable version**: title screen, New game, the game, Load, History, Settings,
+- **First playable version**, on laptop and phone (each with its own layout), with card
+  or component preview and drag-and-drop working with a mouse and with touch: title screen, New game, the game, Load, History, Settings,
   undo, every move saved. You play and send anything that feels wrong.
 - **Look**: theme mockups from the game's own art, logo and app icon options. You pick.
 - **Go live**: a private repo and a free Firebase project (sign in, sync between devices,

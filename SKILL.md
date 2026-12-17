@@ -10,8 +10,9 @@ own: they play their side on screen, the game's solo opponent (bot, automa, AI d
 flowchart, dice table, scenario script) plays itself, or there is no opponent and they
 chase a score or a scenario goal. The app enforces every rule, resolves every component
 effect and reaction, scores, saves every move, has undo, accounts and sync between
-laptop, iPad and phone, works offline, and has a title screen, modes, campaigns, themes
-made from the game's art, and in-app bug reports.
+laptop, iPad and phone, works offline, and has a title screen, the game's modes (and campaign, if it has one),
+themes made from the game's art, and in-app bug reports. It is playable on laptop and
+phone, each with its own layout.
 
 It works for any kind of game: card-driven (deck-builders, tableau, engine builders),
 board/map games, tile laying, worker placement, dice games, roll-and-write, scenario and
@@ -24,6 +25,28 @@ apply to every game. **[Card-heavy]** parts apply when the game has many cards w
 text. **[Imperium example]** / **[Captain's Chair example]** mark concrete values from
 those builds: worked examples, not rules for the new game. When something doesn't fit
 the game, say so and design what the game needs.
+
+## Nothing here is assumed: the new game decides
+Everything in this kit was learned from two games that both had cards, a bot opponent and
+a campaign. **The new game may have none of these.** Its solo mode may have no bot at
+all (beat your own score, beat the game, a scenario timer, a "ghost" player), it may
+have no campaign, or be campaign-only, it may have no cards at all (a map, tiles, dice,
+a roll-and-write sheet, worker placement), it may be cooperative-played-solo with
+several hands, or have something neither reference game had. So:
+- Treat every section, pattern, screen and checklist item here as **a candidate, not a
+  requirement**. Use it only when the game profile (Phase 0) shows the game has that
+  thing.
+- Before each milestone, decide per item: **applies / adapt / doesn't apply**, and say
+  why in the build status (e.g. "no opponent: no opponent turn, undo rule, summary or
+  bot panel; show progress toward the score goal instead").
+- Rename everything in the game's own words (the opponent, the campaign, the market,
+  the resources).
+- Design what the game needs even when the kit says nothing about it (a hex map, a
+  timeline, simultaneous action selection, a dice pool...), using the same principles:
+  fully automated, only real decisions, sharp images, laptop and phone layouts, undo,
+  saves, sync, tests against the rulebook.
+- Never ask the person about a feature the game doesn't have (no "include the campaign?"
+  for a game without one), and never bend the game to fit this kit.
 
 ## The kit files (read them when you reach that part)
 This file is the entry point. The rest of the kit is in the public repo
@@ -48,12 +71,14 @@ blank.
 ## How this skill runs
 1. **Intake interview** (`reference/intake.md`): ask, in a few rounds, for the game's
    name and boxes, the TTS file, the rulebooks and every other resource, then how they
-   want to play (rule order, modes, devices, sync, bug reports, look, logo), and at the
-   end "anything else I should know?". Save every answer to project memory.
+   want to play (rule order, modes, devices, sync, bug reports, look, logo), then
+   **"anything else I should know?"** before you start studying. Save every answer to
+   project memory.
 2. **Study everything** on your own: extract every component (Phase 1), read every
    rulebook page (Phase 2), write the game profile and the rules notes.
 3. **One round of questions**: the game profile to confirm, the modes found, and every
-   real ambiguity as a decision card with your recommendation.
+   real ambiguity as a decision card with your recommendation. End it by asking
+   **"anything else I should know?"** once more, then start building.
 4. **Build without stopping**, milestone by milestone (`reference/build-checklist.md`),
    keeping a visible progress checklist. Each milestone ends with a short result and,
    where the checklist says Ask, a decision (play the first version, pick a look,
@@ -96,7 +121,16 @@ interruptions. Never ask what memory, the files or an earlier answer already set
    plainly when a change touches the phone layout.
 6. **Component data is guilty until verified against the images.**
 7. **Every ruling becomes a test** and a line in `docs/rules-notes.md` with its source.
-8. **One person, private everything.** Private app repo, owner-only Firestore rules, no
+8. **Laptop and phone are both first-class.** The game must be fully playable on a
+   laptop and on a phone (upright and sideways), and on an iPad. They need different
+   layouts (phone: tabs and a dock; laptop: side column and a full hand or board); design
+   and test both for every screen, never shrink the laptop layout onto a phone.
+9. **Preview and drag-and-drop must work with mouse AND touch.** Every component can be
+   previewed (hover with a mouse, long-press on touch) and every component the player
+   moves (cards to play, pieces, tiles, workers, dice) can be dragged to a legal target
+   with a mouse or a finger, with tap/click as the alternative. Browser tests cover both
+   on laptop, phone and sideways phone (see Phase 5).
+10. **One person, private everything.** Private app repo, owner-only Firestore rules, no
    personal data in URLs or requests to outside services. This kit repo is public: no
    component images, component/rulebook/bot text, keys, emails or personal names here.
 
@@ -411,9 +445,29 @@ Manual adjustments and Report a bug, end-of-game window) are described in
   badge with −/+.
 - Optional fan tilt of hand cards as a Settings toggle (tilted cards look slightly soft).
 - Phone: hand in a dock; the market on the Bot tab too.
-- Drag a hand card onto the board to play it (pointer events with a small movement
-  threshold so a tap is still a tap).
+- Drag a hand card onto the board to play it (see "Drag and drop" below).
 - Player piles (deck, discard, history...) sit inside the player area.
+
+### Drag and drop with mouse and touch (every game)
+Whatever the player moves (a card to play, a piece to a space, a tile to a cell, a worker
+to an action space, a die to a slot) can be dragged with a mouse or a finger. What worked
+[Imperium example, `drag.cjs` test]:
+- Pointer events only (one code path for mouse, touch and pen). On pointerdown note the
+  start; the drag begins only after a move of ~10px, so a tap is still a tap (opens the
+  component window or selects it).
+- When the drag begins: close any preview, `setPointerCapture`, leave a faded
+  placeholder in place and move a **floating copy** (`position:fixed` on `body`) with the
+  finger, so no scrolling container clips it. Show a "Drop here to ..." hint and
+  highlight the legal targets (from `legalActions`); the target under the pointer glows.
+- `touch-action:none` on draggable items (and `preventDefault` on move once dragging) so
+  the page doesn't scroll while dragging; elsewhere scrolling stays normal.
+- Drop on a legal target = the same action as tapping it; anywhere else = nothing
+  happens and the copy flies back. Swallow the click the browser sends after a drag.
+- Long-press preview vs drag on touch: a finger that moves > 10px before 420 ms cancels
+  the preview and becomes a drag; a finger that stays still opens the preview.
+- Test it in Playwright with a mouse on a laptop viewport and with touch
+  (`hasTouch:true, isMobile:true`, dispatching pointer events) on a phone upright and
+  sideways: drag plays, tap opens, dropping outside does nothing, long-press previews.
 
 ### Component preview everywhere (cards, tiles, spaces, bot cards, galleries, log)
 One shared preview component (Imperium: `CardZoom` in `Card.jsx`), fed by handlers every

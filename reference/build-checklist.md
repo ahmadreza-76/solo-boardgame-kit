@@ -2,13 +2,16 @@
 
 Copy this list into the app repo as `docs/build-status.md` at the start, tick items as
 they are done, and use it as the progress checklist shown to the person. Items that
-don't apply to the game are struck out with a reason. "Ask" marks where the person
+don't apply to the game are struck out with a reason: this list comes from two card
+games with a bot and a campaign, and the new game may have no bot, no campaign, no
+cards, or things this list never mentions (add those). "Ask" marks where the person
 decides; everything else runs without stopping.
 
 ## M0. Intake (reference/intake.md)
 - [ ] Round 1: game, boxes, TTS file, rulebooks and resources, house rules
 - [ ] Round 2: rule order, modes, devices, accounts/sync, bug reports, deploy habit,
-      look, logo, sound (Ask)
+      look, logo, sound, then "anything else?" (Ask)
+- [ ] Round 3 (after M1-M2 study): profile, questions, then "anything else?" again (Ask)
 - [ ] Project memory: game profile, rule order, modes, devices, design picks
 - [ ] Private app repo created; `docs/` with rules-notes, open-questions, build-status
 
@@ -38,6 +41,9 @@ decides; everything else runs without stopping.
 - [ ] Layout for laptop, iPad, phone upright and sideways (look-and-feel.md)
 - [ ] Undo, step back, every move saved, save codes (saves-undo-sync.md)
 - [ ] Component preview (hover / long-press), no native image menu on phones
+- [ ] Drag and drop with mouse and touch on every movable component; tap as alternative
+- [ ] Browser tests on laptop, phone upright and phone sideways: play by drag and by tap,
+      preview by hover and by long-press
 - [ ] Private preview build for the person to play
 
 ## M5. Look (Ask: pick from mockups)

@@ -62,6 +62,13 @@ message):
 9. **Sound and animation** [both on, with switches in Settings; sound off on phones until
    turned on].
 
+Only ask about things the game has: no campaign question for a game without one, no
+opponent questions for a game with no opponent (see SKILL.md "Nothing here is assumed").
+
+End Round 2 with: **"Anything else I should know before I study the materials?"**
+(house rules, apps or features they liked or disliked, components they're unsure
+about, anything). Wait for the answer, then start Round 3.
+
 ## Round 3: game profile and open questions
 Study the materials fully (Phases 1-2 of SKILL.md: inventory every component, read every
 rulebook page). Then send:
@@ -73,7 +80,7 @@ rulebook page). Then send:
   and ask for rulings in one go. Record each ruling with its source page in the app
   repo's `docs/rules-notes.md` and in project memory, and add a regression test.
 
-## Round 4: anything else
+## Round 4: anything else (second time)
 Last message before the build: a short summary of the plan (what will be built, in which
 order, which milestones they will see) and one open question:
 "Anything else I should know before I start? (house rules, things you dislike in other
