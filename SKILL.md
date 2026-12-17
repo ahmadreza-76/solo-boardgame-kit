@@ -58,6 +58,7 @@ This file is the entry point. The rest of the kit is in the public repo
 | Starting a new game | `reference/intake.md` (the interview), `reference/build-checklist.md` (the plan) |
 | Engine and effects | `reference/engine-patterns.md`, `reference/automation-layers.md` |
 | Testing against component text and rulebooks | `reference/audits.md` |
+| BoardGameGeek rulings, FAQ threads, game facts; installing the BGG MCP | `reference/bgg.md` |
 | Title, menus, Load, History, game menu, manual adjustments | `reference/app-shell.md` |
 | Draft artifact first, then moving to Firebase and guiding the person's setup | `reference/hosting-and-launch.md` |
 | Saves, undo, accounts, sync, offline, hosting | `reference/saves-undo-sync.md` |
@@ -70,6 +71,9 @@ Read the matching file before writing that piece; adapt the reference code, don'
 blank.
 
 ## How this skill runs
+0. **Check the BGG MCP** (`reference/bgg.md`): one `bgg-search` for the game. If the
+   tools are missing or not connected, guide the person through installing and
+   connecting it, and carry on with the intake meanwhile.
 1. **Intake interview** (`reference/intake.md`): ask, in a few rounds, for the game's
    name and boxes, the TTS file, the rulebooks and every other resource, then how they
    want to play (rule order, modes, devices, sync, bug reports, look, logo), then
@@ -252,7 +256,8 @@ machine; adjust them).
 - For dice, list faces per die next to the face images.
 
 ## Phase 2: Rules model
-1. Read every rulebook page, solo section, scenario page, errata and FAQ (`pdftotext`
+1. Read every rulebook page, solo section, scenario page, errata and FAQ, and search
+   BGG's rules forum (`reference/bgg.md`) for each unclear point (`pdftotext`
    works; look at pages with diagrams and icons as images). Write `docs/rules-notes.md`
    in the app repo: a short structured rules summary (setup, round/phase structure, turn options, interrupts, end
    triggers, scoring, solo/opponent rules, variants) with page references. Where sources

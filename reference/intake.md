@@ -17,6 +17,11 @@ front, so the build can then run on its own and only come back with real decisio
 - If the person says "you decide" or "default", use the default in brackets below and say
   which one you used.
 
+## Before Round 1: BGG
+Check that the BGG MCP tools work (one `bgg-search` for the game, see `bgg.md`). If not,
+add the install-and-connect steps from `bgg.md` to the Round 1 message as an optional
+extra, and keep going without it.
+
 ## Round 1: the game and the materials
 Ask for all of this in one message:
 1. **Name of the game**, edition/printing, and every box they own (base, expansions,
@@ -33,6 +38,7 @@ Ask for all of this in one message:
    they trust (BGG setup guides, rules clarifications), box art and promo art.
    Ask them to put everything in one project folder, e.g. `<game>/sources/`.
 4. **Any house rules** they always play with [none].
+5. Optional: their **BGG username**, to read their collection (which boxes they own).
 
 While they gather, read anything already uploaded.
 

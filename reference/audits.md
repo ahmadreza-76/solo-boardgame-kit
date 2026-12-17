@@ -58,6 +58,11 @@ picture), and ask "Deploy the fixes?". Save reports in the project files.
   books and marks each as built / missing / different. Show the gap list and ask which
   to build.
 
+## BGG rules forum
+Before asking the person, search the game's BGG rules forum for the question
+(`bgg.md`): a designer or publisher answer usually settles it (cite the thread); other
+answers go on the open questions page as evidence.
+
 ## Open questions page
 When rulings are needed, publish one page (or file) with each question, the component
 picture, the two readings and your recommendation. The person answers in one sitting;
