@@ -18,7 +18,9 @@ scenario and campaign games.
   publisher's print-and-play files, or good scans/photos of every component;
 - **rulebooks and other resources**: base and expansion rulebooks, solo/automa rules,
   campaign or scenario books, errata and FAQ (rules and corrected card images),
-  reference sheets, keyword/trait encyclopedias, BGG guides you trust, box art;
+  reference sheets, keyword/trait encyclopedias, guides you trust, box art.
+  Claude uses only what you send (it doesn't search the web for the game) and asks you
+  about anything missing or unclear;
 - house rules you play with.
 
 **Round 2: how you want to play.** Rule order when sources disagree, which modes to

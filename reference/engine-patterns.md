@@ -54,8 +54,8 @@ everywhere. If only one option is legal, don't ask.
 ## 5. Only ask real decisions
 - Skip prompts with one legal answer; auto-advance rounds and phases; picking a card to
   play auto-picks the obvious turn type.
-- Options that would do nothing: find the designer's ruling (FAQ, BGG). In one game the
-  ruling was "playable, but warn": show the reason on the button and confirm before
+- Options that would do nothing: check the FAQ/rulings the person sent, else ask them.
+  In one game the ruling was "playable, but warn": show the reason on the button and confirm before
   spending the action. Costs and hard requirements stay blocked, greyed out with the
   reason.
 - **Costs** with several parts need every part payable before the effect starts

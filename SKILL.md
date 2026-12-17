@@ -109,6 +109,16 @@ repo's `docs/open-questions.md`. Batch small questions onto one page instead of 
 interruptions. Never ask what memory, the files or an earlier answer already settle.
 
 ## Ground rules (learned the hard way)
+0. **Only the person's materials; no web search for the game.** Everything about the
+   game (rules, rulings, FAQ, errata, component data, setup, modes, art) comes only from
+   what the person sends: the TTS file, the rulebooks and the other files they upload,
+   and their answers. Don't search the web, forums or rules sites for the game, and
+   don't fill gaps from memory. When something is missing, unclear or contradictory,
+   **ask the person** (batched, with your recommendation, see "Decide or ask?"), or ask
+   them to send the missing file. Keep everything they send in the project files and the
+   private app repo; refer back to it instead of asking again. (Downloading the image
+   URLs listed inside their TTS file is part of extracting their materials, not a web
+   search. Technical docs for tools and hosting are fine to look up.)
 1. **Fully automated: the engine does everything, the player only decides.** Every rule,
    component effect, reaction, passive, cost, goal check, end-of-game score and
    opponent step runs in the engine. The player is prompted ONLY for a real decision
@@ -118,7 +128,7 @@ interruptions. Never ask what memory, the files or an earlier answer already set
    never as a dead end, and they don't fire reactions.
 2. **Rule precedence is the person's choice; ask it once and write it down** (project
    memory + top of `docs/rules-notes.md`). Usual order: errata/FAQ > newest expansion
-   rulebook > base rulebook / solo rules > trusted community guides.
+   rulebook > base rulebook / solo rules > guides the person sent.
 3. **Never downscale component images**, not even for phones. Speed comes from caching,
    preloading and load order, never from lower resolution or heavier compression.
 4. **Ask before deploying.** Build, test, look at screenshots, then ask "Deploy it / Not
