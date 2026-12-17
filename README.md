@@ -14,6 +14,8 @@ reads this repo for its latest guidance, so updates here reach every new session
   reactions, opponent.
 - reference/audits.md: testing against component text and rulebooks, in batches.
 - reference/app-shell.md: title, menus, Load, History, game menu, manual adjustments.
+- reference/hosting-and-launch.md: draft as a Claude artifact first, then moving to
+  Firebase and guiding the owner's one-time setup.
 - reference/saves-undo-sync.md: saves, undo, accounts, sync, offline, hosting.
 - reference/bug-reports.md: in-app bug reports and the check.
 - reference/look-and-feel.md, reference/ux-layout.md: themes, logo, layout, motion, sound.

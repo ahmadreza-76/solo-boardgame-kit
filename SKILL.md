@@ -59,6 +59,7 @@ This file is the entry point. The rest of the kit is in the public repo
 | Engine and effects | `reference/engine-patterns.md`, `reference/automation-layers.md` |
 | Testing against component text and rulebooks | `reference/audits.md` |
 | Title, menus, Load, History, game menu, manual adjustments | `reference/app-shell.md` |
+| Draft artifact first, then moving to Firebase and guiding the person's setup | `reference/hosting-and-launch.md` |
 | Saves, undo, accounts, sync, offline, hosting | `reference/saves-undo-sync.md` |
 | In-app bug reports and the daily check | `reference/bug-reports.md` |
 | Themes, logo/icon, layout, motion, sound | `reference/look-and-feel.md`, `reference/ux-layout.md` |
@@ -83,10 +84,15 @@ blank.
    keeping a visible progress checklist. Each milestone ends with a short result and,
    where the checklist says Ask, a decision (play the first version, pick a look,
    rulings from an audit batch, Deploy).
+   The build is published as a **draft Claude artifact** first: the whole game, but no
+   login, sync, bug reports or anything else that needs a database
+   (`reference/hosting-and-launch.md`).
 5. **Audit** against the component text and the rulebooks in batches
    (`reference/audits.md`) and report each batch.
-6. **Go live** with the person's OK, then keep improving from their feedback and the
-   in-app bug reports.
+6. **Move to the server only when the person asks**: add accounts, sync, bug reports
+   and offline install, set up the private repo and Firebase, and guide the person
+   through their one-time steps one at a time. Then keep improving from their feedback
+   and the in-app bug reports, with a Deploy question before each release.
 
 ### Decide or ask?
 Decide yourself (and say what you chose) when the rulebook, errata, FAQ or an earlier
@@ -512,8 +518,9 @@ options from the box/cover art, motion, sound, turn banners, opponent summary).
   banner.
 
 ## Phase 7: Saves, undo, accounts, sync, offline, bug reports, deploy (all games)
-Full guidance: `reference/saves-undo-sync.md` and `reference/bug-reports.md`; code in
-`reference/shared-code/`. In short:
+Full guidance: `reference/hosting-and-launch.md` (draft artifact first; the server and
+the person's Firebase steps only when they ask), `reference/saves-undo-sync.md` and
+`reference/bug-reports.md`; code in `reference/shared-code/`. In short:
 - Every move saved locally first; several games and campaigns at once; save codes.
 - Undo through one `act(fn)`; Step back / Cancel inside prompts by replaying answers;
   End turn is one undo point and undo at a new round never lands inside the opponent's

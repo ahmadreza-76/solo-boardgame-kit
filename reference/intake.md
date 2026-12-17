@@ -46,14 +46,14 @@ message):
    variants that work solo, optional modules) with one line each, and ask which to build
    [all official solo modes; optional modules off by default but available].
 3. **Devices**: laptop, iPad upright/sideways, phone upright/sideways [all of them].
-4. **Accounts and sync** [yes: sign in with email + password, every move saved, synced
-   between devices, works offline]. Explain the one-time steps they will do later
-   (create a Firebase project, add a deploy key to the repo); you walk them through it.
+4. **Accounts and sync** for the server stage [yes: sign in with email + password, every
+   move saved, synced between devices, works offline]. Not in the draft artifact.
 5. **Bug reports from inside the app** [yes]. Whose reports should be investigated right
    away (their own account's email) and what to do with reports from anyone else [show
    them first and wait for approval]. Keep the email in private project memory only.
-6. **Deploy habit** [build, test, then ask "Deploy it / Not yet" before every push to the
-   live app].
+6. **Where it runs** [a draft Claude artifact first, without login/sync/bug reports;
+   move to a private repo + Firebase only when they say so, with Claude guiding their
+   one-time steps; after that, ask "Deploy it / Not yet" before every release].
 7. **Look**: start from the standard four themes made from the game's own art (Simple,
    Tabletop, Rulebook, a night/dark one), or something else [standard four, shown as
    mockups first]. Any colours, fonts or art they love or hate.

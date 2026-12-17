@@ -42,12 +42,15 @@ anything else to know. Then it builds.
   skim.
 - **Rules and engine**: every rule, effect, reaction and the solo opponent automated; you
   only make real decisions in the game. Thousands of simulated games and effect tests.
-- **First playable version**, on laptop and phone (each with its own layout), with card
+- **First playable version as a Claude artifact** (a draft: no login, sync or bug reports
+  yet; games save on the device), on laptop and phone (each with its own layout), with card
   or component preview and drag-and-drop working with a mouse and with touch: title screen, New game, the game, Load, History, Settings,
   undo, every move saved. You play and send anything that feels wrong.
 - **Look**: theme mockups from the game's own art, logo and app icon options. You pick.
-- **Go live**: a private repo and a free Firebase project (sign in, sync between devices,
-  offline, installable). You do a couple of one-time clicks; Claude walks you through.
+- **Move to the server when you say so**: Claude adds login, sync between devices, bug
+  reports and offline install, sets up a private repo, and walks you through your
+  one-time Firebase steps one at a time (create the project, turn on sign-in and the
+  database, add the deploy key to GitHub). Your draft games move over with save codes.
 - **Audits** in batches (your components, the opponent, scoring and rules, modes and
   campaign): each batch ends with a table of what matched and what was fixed, plus any
   rulings Claude needs from you.

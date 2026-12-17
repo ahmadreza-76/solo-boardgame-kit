@@ -44,19 +44,25 @@ decides; everything else runs without stopping.
 - [ ] Drag and drop with mouse and touch on every movable component; tap as alternative
 - [ ] Browser tests on laptop, phone upright and phone sideways: play by drag and by tap,
       preview by hover and by long-press
-- [ ] Private preview build for the person to play
+- [ ] Published as a draft Claude artifact (no login, sync, bug reports or other
+      database features; saves on the device and save codes only) for the person to play
 
 ## M5. Look (Ask: pick from mockups)
 - [ ] Theme mockups from the game art; chosen themes on every screen
 - [ ] Logo and app icon options; chosen set installed
 - [ ] Motion, sound, turn banners, opponent summary, score count-up
 
-## M6. Go live (Ask: one-time setup steps, then Deploy)
+## M6. Move to the server, ONLY when the person asks (hosting-and-launch.md)
+- [ ] Private app repo; server build entry point added next to the artifact build
+- [ ] Guide the person's one-time steps one at a time (Firebase project, web app config,
+      Email/Password sign-in, Firestore, Hosting, deploy key + Rules Admin role, GitHub
+      secret, bug report reader key) (Ask)
 - [ ] Firebase project, Hosting, Auth, Firestore rules, deploy secret (person's clicks)
 - [ ] Accounts: sign in / create account / sign out wipes device; sync emulator test
 - [ ] Offline PWA with update progress
 - [ ] Report a bug: sheet, create-only rules, check script, triage rules in memory
-- [ ] Deploy workflow keeping 5 versions
+- [ ] Deploy workflow keeping 5 versions; first deploy approved (Ask)
+- [ ] Person signs in on each device and installs the app; draft games moved by save code
 
 ## M7. Audits (audits.md), in batches, each with a report (Ask: rulings, Deploy)
 - [ ] Player components
