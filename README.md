@@ -12,7 +12,6 @@ reads this repo for its latest guidance, so updates here reach every new session
 - reference/build-checklist.md: milestones and the definition of done.
 - reference/engine-patterns.md, reference/automation-layers.md: rules engine, effects,
   reactions, opponent.
-- reference/bgg.md: using the BGG MCP for rulings and game facts, and how to install it.
 - reference/audits.md: testing against component text and rulebooks, in batches.
 - reference/app-shell.md: title, menus, Load, History, game menu, manual adjustments.
 - reference/hosting-and-launch.md: draft as a Claude artifact first, then moving to
