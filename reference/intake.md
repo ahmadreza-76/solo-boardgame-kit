@@ -30,7 +30,9 @@ Ask for all of this in one message:
    the solo/automa rules (and bot cards or charts if they are separate), campaign or
    scenario books, official errata and FAQ (rules errata AND corrected component images),
    reference sheets, glossaries/encyclopedias of keywords or traits, community guides
-   they trust (BGG setup guides, rules clarifications), box art and promo art.
+   they trust (setup guides, rules clarifications), box art and promo art. Say that
+   you will use only what they send (no web search for the game), so anything they want
+   used must be uploaded.
    Ask them to put everything in one project folder, e.g. `<game>/sources/`.
 4. **Any house rules** they always play with [none].
 
@@ -40,7 +42,7 @@ While they gather, read anything already uploaded.
 After a first skim of the rulebooks, ask (one card per real choice, the rest in one
 message):
 1. **Rule order when sources disagree** [errata/FAQ > newest expansion rulebook > base
-   and solo rules > community guides]. Note any rulebook that states its own precedence.
+   and solo rules > guides they sent]. Note any rulebook that states its own precedence.
 2. **Game modes.** List every mode the books contain (single game, each difficulty,
    practice/learning, short game, campaign/legacy, scenarios, challenges, cooperative
    variants that work solo, optional modules) with one line each, and ask which to build
@@ -87,6 +89,8 @@ order, which milestones they will see) and one open question:
 apps, a component you're unsure about, anything)". Then build.
 
 ## During the build
+- Never look the game up on the web to settle a question: the person's files and
+  answers are the only sources. If they don't cover it, it is a question for them.
 - Keep a running `docs/open-questions.md` in the app repo. When a new uncertainty comes
   up mid-build, do NOT stop: implement the reading the rulebook supports best, mark it
   in that file, and ask about it at the next checkpoint with a decision card.
