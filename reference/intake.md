@@ -18,7 +18,16 @@ front, so the build can then run on its own and only come back with real decisio
   which one you used.
 
 ## Round 1: the game and the materials
-Ask for all of this in one message:
+**First, always: "Do you want this game in 2D, 3D or both?"** One decision card, for every
+new game, even when earlier games had the same answer:
+- **Both** [recommended]: a 2D / 3D switch on the computer; phones use 2D.
+- **Only 2D**: laptop and phone; 3D can be added later.
+- **Only 3D**: computer only, so no phone version. Say this on the card.
+
+It decides what to extract (sizes, backs, cut-outs) and what to build; see `3d-table.md`.
+Skip it only if they already said it for this game.
+
+Then ask for all of this in one message:
 1. **Name of the game**, edition/printing, and every box they own (base, expansions,
    promos). Which boxes should be in the app [all owned boxes].
 2. **The Tabletop Simulator (TTS) file.** Explain where to find it: subscribe to the mod
@@ -47,7 +56,8 @@ message):
    practice/learning, short game, campaign/legacy, scenarios, challenges, cooperative
    variants that work solo, optional modules) with one line each, and ask which to build
    [all official solo modes; optional modules off by default but available].
-3. **Devices**: laptop, iPad upright/sideways, phone upright/sideways [all of them].
+3. **Devices**: laptop, iPad upright/sideways, phone upright/sideways [all of them; with
+   only 3D: computer, don't ask].
 4. **Accounts and sync** for the server stage [yes: sign in with email + password, every
    move saved, synced between devices, works offline]. Not in the draft artifact.
 5. **Bug reports from inside the app** [yes]. Whose reports should be investigated right

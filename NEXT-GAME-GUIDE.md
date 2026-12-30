@@ -10,6 +10,9 @@ scenario and campaign games.
 2. Say "use the solo-boardgame-app skill to build <game>". Claude starts the interview.
 
 ## The interview (a few short rounds)
+**The first question: 2D, 3D or both?** Both means a switch on the computer, with 2D on
+phones. Only 3D means a computer-only game.
+
 **Round 1: the game and the materials.** Claude asks for:
 - the game's name, edition and every box you own, and which go in the app;
 - the **Tabletop Simulator file**: subscribe to the mod on Steam Workshop, open it once
@@ -48,6 +51,8 @@ anything else to know. Then it builds.
   yet; games save on the device), on laptop and phone (each with its own layout), with card
   or component preview and drag-and-drop working with a mouse and with touch: title screen, New game, the game, Load, History, Settings,
   undo, every move saved. You play and send anything that feels wrong.
+- **3D table** (if you chose it): the game laid out as in the rulebook, with real pieces,
+  a camera that follows the game, and cards you pick on the table. You play and correct it.
 - **Look**: theme mockups from the game's own art, logo and app icon options. You pick.
 - **Move to the server when you say so**: Claude adds login, sync between devices, bug
   reports and offline install, sets up a private repo, and walks you through your

@@ -21,4 +21,5 @@ are from the original games. The private app repos remain the source of truth.
 | BugReport.jsx | Imperium (same file in both) | Report a bug sheet |
 | firestore.rules | Imperium | owner-only saves + create-only bug reports with cooldown |
 | motion.js | Imperium | FLIP card motion between zones |
+| three/ | both | the 3D table, with its own README and a small demo |
 | sound.js | Imperium | Web Audio sound effects, no files |
