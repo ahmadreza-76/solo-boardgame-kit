@@ -19,9 +19,12 @@ reads this repo for its latest guidance, so updates here reach every new session
 - reference/saves-undo-sync.md: saves, undo, accounts, sync, offline, hosting.
 - reference/bug-reports.md: in-app bug reports and the check.
 - reference/look-and-feel.md, reference/ux-layout.md: themes, logo, layout, motion, sound.
+- reference/3d-table.md: the 3D table for computers: when to offer it, how it is built,
+  layout, camera, choosing on the table, traps and tests.
 - reference/modes-campaigns.md: modes, difficulties, campaigns.
 - reference/shared-code/: current copies of the generic code (runner, saves, sync,
-  accounts, bug report, audits, motion, sound). reference/imperium-code/: older, larger
+  accounts, bug report, audits, motion, sound), with the 3D table and a small runnable demo
+  in three/. reference/imperium-code/: older, larger
   Imperium snapshot. reference/imperium-pipeline/: TTS extraction scripts.
 
 No component images, card text or rulebook content are included; those belong to the

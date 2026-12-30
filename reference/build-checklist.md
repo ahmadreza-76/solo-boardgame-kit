@@ -8,6 +8,7 @@ cards, or things this list never mentions (add those). "Ask" marks where the per
 decides; everything else runs without stopping.
 
 ## M0. Intake (reference/intake.md)
+- [ ] 2D, 3D or both (Ask, always, before anything else)
 - [ ] Round 1: game, boxes, TTS file, rulebooks and resources, house rules
 - [ ] Round 2: rule order, modes, devices, accounts/sync, bug reports, deploy habit,
       look, logo, sound, then "anything else?" (Ask)
@@ -46,6 +47,15 @@ decides; everything else runs without stopping.
       preview by hover and by long-press
 - [ ] Published as a draft Claude artifact (no login, sync, bug reports or other
       database features; saves on the device and save codes only) for the person to play
+
+## M4b. 3D table, if chosen (3d-table.md; Ask: play it)
+- [ ] Layout from the rulebook's setup picture, at real sizes; differences asked about
+- [ ] Pieces, hand, previews, clicks and drag to play; the same windows as 2D
+- [ ] The opponent's turn, follow camera with its switch, animations
+- [ ] Choosing on the table; a window when an option isn't visible
+- [ ] Everything 2D points out has a 3D form
+- [ ] Phones unchanged in 2D and never load the 3D bundle; hashed bundle name, update test
+- [ ] Only 3D: this replaces the 2D game screen and phone items of M4
 
 ## M5. Look (Ask: pick from mockups)
 - [ ] Theme mockups from the game art; chosen themes on every screen

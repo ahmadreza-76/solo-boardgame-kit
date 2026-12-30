@@ -12,7 +12,8 @@ chase a score or a scenario goal. The app enforces every rule, resolves every co
 effect and reaction, scores, saves every move, has undo, accounts and sync between
 laptop, iPad and phone, works offline, and has a title screen, the game's modes (and campaign, if it has one),
 themes made from the game's art, and in-app bug reports. It is playable on laptop and
-phone, each with its own layout.
+phone, each with its own layout, and the owner chooses whether the table is 2D, 3D (on a
+computer) or both.
 
 It works for any kind of game: card-driven (deck-builders, tableau, engine builders),
 board/map games, tile laying, worker placement, dice games, roll-and-write, scenario and
@@ -25,6 +26,13 @@ apply to every game. **[Card-heavy]** parts apply when the game has many cards w
 text. **[Imperium example]** / **[Captain's Chair example]** mark concrete values from
 those builds: worked examples, not rules for the new game. When something doesn't fit
 the game, say so and design what the game needs.
+
+## Always ask first: 2D, 3D or both?
+Every time the person wants to create a new board game app, ask whether they want **2D, 3D
+or both** before anything is designed or built (one decision card in intake Round 1; recommend
+both). Don't assume an answer from earlier games, and skip the question only when they already
+said it for this game. Save the answer in the game profile. What each choice means, and
+everything about building the 3D table, is in `reference/3d-table.md`.
 
 ## Nothing here is assumed: the new game decides
 Everything in this kit was learned from two games that both had cards, a bot opponent and
@@ -63,6 +71,7 @@ This file is the entry point. The rest of the kit is in the public repo
 | Saves, undo, accounts, sync, offline, hosting | `reference/saves-undo-sync.md` |
 | In-app bug reports and the daily check | `reference/bug-reports.md` |
 | Themes, logo/icon, layout, motion, sound | `reference/look-and-feel.md`, `reference/ux-layout.md` |
+| 3D table (when the person chose 3D or both) | `reference/3d-table.md`, `reference/shared-code/three/` |
 | Modes, difficulties, campaigns | `reference/modes-campaigns.md` |
 | Code to adapt | `reference/shared-code/` (newest), `reference/imperium-code/`, `reference/imperium-pipeline/` (TTS extraction) |
 
@@ -71,7 +80,7 @@ blank.
 
 ## How this skill runs
 1. **Intake interview** (`reference/intake.md`): ask, in a few rounds, for the game's
-   name and boxes, the TTS file, the rulebooks and every other resource, then how they
+   name and boxes, **2D, 3D or both**, the TTS file, the rulebooks and every other resource, then how they
    want to play (rule order, modes, devices, sync, bug reports, look, logo), then
    **"anything else I should know?"** before you start studying. Save every answer to
    project memory.
@@ -140,7 +149,9 @@ interruptions. Never ask what memory, the files or an earlier answer already set
 8. **Laptop and phone are both first-class.** The game must be fully playable on a
    laptop and on a phone (upright and sideways), and on an iPad. They need different
    layouts (phone: tabs and a dock; laptop: side column and a full hand or board); design
-   and test both for every screen, never shrink the laptop layout onto a phone.
+   and test both for every screen, never shrink the laptop layout onto a phone. The 3D
+   table is for computers only: with 3D, phones keep the 2D layout (unless the person
+   chose only 3D, knowing that means no phone version).
 9. **Preview and drag-and-drop must work with mouse AND touch.** Every component can be
    previewed (hover with a mouse, long-press on touch) and every component the player
    moves (cards to play, pieces, tiles, workers, dice) can be dragged to a legal target
@@ -169,6 +180,8 @@ skill apply:
 - **Text-bearing components:** where rule text lives (cards, tiles, spaces, events,
   scenario pages). The more text, the more the effect DSL (Phase 3) pays off.
 - **Modes:** every mode, difficulty, variant, challenge and campaign in the books.
+- **Table:** 2D, 3D or both, as the person chose. With 3D: real sizes in cm of every
+  component, and the rulebook's setup picture that the 3D layout follows.
 - **Keywords/glossary:** where the books define keywords and traits (for tappable links).
 
 ## Phase 1: Components and data
@@ -453,6 +466,12 @@ Manual adjustments and Report a bug, end-of-game window) are described in
 - On phones, give the board most of the screen; the player area and log become tabs or a
   bottom sheet.
 
+### 3D table (when the person chose 3D or both)
+Read `reference/3d-table.md` and start from `reference/shared-code/three/`. In short: the 3D
+table is another view of the same state, prompts and windows; it follows the rulebook's setup
+picture at real sizes; cards keep their own colours and full-quality images; choices that are
+visible are made on the table; phones keep 2D; three.js is a separate bundle with a hashed name.
+
 ### Cards [Card-heavy]
 - Laptop hand: full cards always visible along the bottom, scaled to the screen (a
   `useViewport` hook), no panel behind them, the side column runs down behind the hand
@@ -564,7 +583,8 @@ each item "if applicable":
   hover and long-press everywhere; laptop side column; iPad landscape side column from
   1000px; upright iPad + phones on the phone layout; phone tabs with shared areas on the
   opponent tab; turn tokens in the banner; names in the log open the component; Versus
-  picker with filters and Random; gallery with per-item pages. Card games also: full-card
+  picker with filters and Random; gallery with per-item pages. No 3D table yet: ask if they
+  want one (`reference/3d-table.md`). Card games also: full-card
   laptop hand with sharp 1.2x hover and badge, fan toggle, piles in the player area, drag
   to play. Board games also: pan/zoom board, overlay pieces, highlighted legal spaces.
 - Components & images: one full-size image per component, never downscaled; full-quality
