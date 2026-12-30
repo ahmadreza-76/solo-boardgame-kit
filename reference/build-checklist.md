@@ -87,6 +87,8 @@ decides; everything else runs without stopping.
 - [ ] Manual adjustments in the game menu
 
 ## Definition of done for any change
+The owner's three main rules hold (top of SKILL.md): nothing searched on the web or guessed,
+everything automatic but visible with the real choices asked, and a look from the game's own art.
 Engine tests for the touched area pass (re-run only failing ones while fixing); a
 regression test for each bug; screenshots looked at for visible changes; build status
 updated; "Deploy it / Not yet" asked before pushing to the live branch.

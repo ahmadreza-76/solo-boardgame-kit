@@ -46,7 +46,8 @@ anything else to know. Then it builds.
   (never shrunk for phones) and checked against the images. You get overview sheets to
   skim.
 - **Rules and engine**: every rule, effect, reaction and the solo opponent automated; you
-  only make real decisions in the game. Thousands of simulated games and effect tests.
+  see everything that happens and only make real decisions, such as the order of effects
+  when it matters. Thousands of simulated games and effect tests.
 - **First playable version as a Claude artifact** (a draft: no login, sync or bug reports
   yet; games save on the device), on laptop and phone (each with its own layout), with card
   or component preview and drag-and-drop working with a mouse and with touch: title screen, New game, the game, Load, History, Settings,

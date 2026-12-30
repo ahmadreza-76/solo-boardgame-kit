@@ -46,6 +46,7 @@ it** ("discard a card to free-play the gained card" once played the discarded ca
 Test WHICH card moved, not only that something happened.
 
 ## 4. The player chooses the order wherever the rules allow
+Ask when the order can change the result; when it can't, resolve them yourself and show it.
 Several things on one trigger (reactions, upkeep effects, "up to N" moves, found cards to
 place, deck-top order): the player picks one at a time, each resolves fully before the
 next pick, with a "None/Done" option where optional. One helper (`eachInOrder`) used
