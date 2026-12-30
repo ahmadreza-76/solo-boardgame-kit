@@ -27,6 +27,25 @@ text. **[Imperium example]** / **[Captain's Chair example]** mark concrete value
 those builds: worked examples, not rules for the new game. When something doesn't fit
 the game, say so and design what the game needs.
 
+## The owner's three main rules (they win over everything else in this kit)
+1. **Missing something or unsure? Ask the person. Never search the web for it.** This holds
+   for any missing information and any question, at every stage: rules, card text, rulings,
+   art, sizes, what they would like. Don't fill the gap from memory either. (The only web
+   reading allowed is the official documentation of the technical tools, such as Firebase.)
+2. **Everything as automatic, beautiful and game-like as possible.** Every card effect,
+   action, cost, trigger, opponent step and score happens by itself, and two things always
+   come with that:
+   - **The player sees what happened.** Nothing changes silently: things move and light up
+     where the change is, the opponent's turn can be followed step by step, and the log says
+     what changed and which card or rule caused it. An effect that did nothing says why.
+   - **The player gets every choice that is theirs:** which card, which option, "you may",
+     and the order of effects when the order matters. When it can't matter, don't ask.
+3. **Designs and themes come from the game itself:** its colours and its art, as found in the
+   box, the rulebook, the cards, the boards and the pieces. This goes for every theme, menu,
+   icon, logo, animation and the room around a 3D table. Never a generic look.
+
+Check every milestone against these three before showing it.
+
 ## Always ask first: 2D, 3D or both?
 Every time the person wants to create a new board game app, ask whether they want **2D, 3D
 or both** before anything is designed or built (one decision card in intake Round 1; recommend
@@ -231,7 +250,7 @@ machine; adjust them).
   Never work from TTS's cached thumbnails.
 - Check real pixel sizes. For card sheets, cell = sheet width / NumWidth, height /
   NumHeight. Some mods ship low-res sheets or boards for some parts; if something is
-  visibly soft, look for a better source (another mod version, publisher print files, the
+  visibly soft, ask the person for a better source (another mod version, publisher print files, the
   person's scans) before accepting it, and tell the person.
 - **Crop** each card face/back from its sheet at native resolution (`crop.py`, with
   `Image.MAX_IMAGE_PIXELS = None`). With `UniqueBack` the back sheet has the same grid;
@@ -362,7 +381,8 @@ Architecture that worked (pure JS, no UI imports, runs in Node for tests):
   passives -> specials -> costs -> opponent -> goals).
 - **Scoring** (`score.js`) returns per-item lines (what, where, points, why) so a finished
   game can be checked by hand; keep those lines in the saved record.
-- Log every step in plain language; names in the log open that component.
+- Log every step in plain language, automatic ones too: what changed, by how much, and which
+  component or rule caused it; names in the log open that component.
 
 ### The opponent (any solo system)
 Transcribe the solo system into **data + a tiny evaluator**, whatever its form:

@@ -74,7 +74,8 @@ standees, and the TTS object positions as a first draft of the layout.
 - **Numbers must be readable from the normal view.** Where many tokens lie on a card, add one
   number plate rather than relying on counting.
 - Rooms around the table (`room.js`), one per theme: scenery only, it can't be clicked and never
-  lights or covers the cards. A theme may stay plain.
+  lights or covers the cards. A theme may stay plain. The rooms in the kit fit the two reference
+  games: make new ones from the new game's own world, colours and art.
 
 ## Seeing cards large
 - Hand: held in front of the camera, not on the table. A card under the mouse grows, and the

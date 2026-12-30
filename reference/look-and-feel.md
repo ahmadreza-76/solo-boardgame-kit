@@ -12,6 +12,9 @@ Reference code: `shared-code/motion.js`, `sound.js`, `Title.jsx`; layout rules i
   layout once it works.
 
 ## Themes from the game material
+- Main rule: every design starts from the colours and art of the game, its rulebook and its
+  cards. Before the first mockup, collect a small palette and a list of motifs (borders,
+  textures, symbols, heading style) from them, and say in each mockup where its look came from.
 - Sample the palette from the box, board and card art; crop textures (wood, felt,
   parchment, stone, the board's terrain, a starfield) from the components; pick display
   fonts that match the rulebook headings (bundle WOFF2 for offline).
